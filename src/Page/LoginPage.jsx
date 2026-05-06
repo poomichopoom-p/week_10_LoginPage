@@ -4,7 +4,7 @@ import { authProvider } from "../cookie/auth";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("")
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isMuted, setIsMuted] = useState(true);
   const audioRef = useRef(null);
@@ -32,7 +32,8 @@ export default function LoginPage() {
   function validatePassword(value) {
     if (value === "") return "จำเป็นต้องกรอก Password ของราชา";
     const passwordRegex = Number;
-    if (!passwordRegex.test(value)) return "รูปแบบ Password ของเจ้าไม่ใช่ของราชา";
+    if (!passwordRegex.test(value))
+      return "รูปแบบ Password ของเจ้าไม่ใช่ของราชา";
     return "";
   }
   const handlePassword = (event) => {
@@ -58,8 +59,10 @@ export default function LoginPage() {
   return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* วิดีโอพื้นหลังจินซีฮ่องเต้ขยับได้ */}
-      <video 
-        autoPlay loop muted={isMuted} 
+      <video
+        autoPlay
+        loop
+        muted={isMuted}
         className="absolute z-0 w-auto min-w-full min-h-full max-w-none opacity-60"
       >
         <source src="/videos/qin-bg.mp4" type="video/mp4" />
@@ -69,7 +72,7 @@ export default function LoginPage() {
       <audio ref={audioRef} src="/sounds/ragnarok-theme.mp3" loop />
 
       {/* ปุ่มเปิด-ปิดเสียง */}
-      <button 
+      <button
         onClick={toggleSound}
         className="absolute top-5 right-5 z-20 bg-[#d4af37] p-2 rounded-full"
       >
@@ -77,19 +80,19 @@ export default function LoginPage() {
       </button>
 
       {/* กล่อง Login สไตล์บัลลังก์มังกร */}
-      <form 
-        onSubmit={handleLogin,handlePassword}
-        
+      <form
+        onSubmit={handleLogin}
         className="relative z-10 bg-black/80 p-8 rounded-lg border-2 border-[#d4af37] w-[400px] shadow-[0_0_30px_rgba(212,175,55,0.5)]"
       >
         <h1 className="text-[#d4af37] text-3xl font-black text-center mb-6 uppercase tracking-widest">
-          Wellcome my king <br/> <span className="text-sm text-white">The Greatest King</span>
+          Wellcome my king <br />{" "}
+          <span className="text-sm text-white">The Greatest King</span>
         </h1>
 
         <div className="mb-4">
           <label className="text-white block mb-2">Email ของเจ้า:</label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             className="w-full p-2 bg-gray-900 text-white border border-[#d4af37] rounded"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -99,13 +102,15 @@ export default function LoginPage() {
 
         <div className="mb-6">
           <label className="text-white block mb-2">Password:</label>
-          <input type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          className="w-full p-2 bg-gray-900 text-white border border-gray-600 rounded" />
+          <input
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            className="w-full p-2 bg-gray-900 text-white border border-gray-600 rounded"
+          />
         </div>
 
-        <button 
+        <button
           type="submit"
           className="w-full bg-[#d4af37] text-black font-bold py-3 rounded hover:bg-white transition-all uppercase"
         >
